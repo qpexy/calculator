@@ -33,13 +33,67 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
+- Requirement and retained test: 
+   The requiremenets i selected was to implament the addition operation in process_calcualtion
+   The retained test was -(test_add_returns_ok_with_sum
+   The test expected the function to return:
+   ("OK", 17, "")
+   This means that when two numbers are added the, function should return the status "OK", the calculated answer 17, and an empty error code
+   I kept this test in the final test suite to show that the missing function was identified and succesfully fixed by me
+
 - Expected result and actual failure: [your explanation]
+   The expected result was ("OK", 17, "")
+   Before the fix, the function did not return the expected result because it was still an incmplet holder
+   During local testing, the assurtion failed with:
+   Assert None == ('OK', 17, '')
+   This happed due to the function returning None and not the expected tuple
+   The CI test also FAILED on the same requirement, that failure showed that the expected calculation result was not being returned
+   The local and CI failures highliedted that the problem was in the implamnetation rather than being caused by only one testing enviroment
+
 - Before/fix commits: [hashes]
+   The comit hash BEFORE the fix:
+   https://github.com/qpexy/calculator/actions/runs/48437895813/job/148781462289
+   The comit hash AFTER the fix:
+   https://github.com/qpexy/calculator/actions/runs/48613207672/job/149390898247
+   Both these commit hashes show the full code BEFORE and AFTER implementing the missing function
+
 - Failing/passing local runs: [commands, outcomes and saved log paths]
+   I used the following command to run the test localy (on a VM machine);
+   python3 -m pytest -v
+   before the fix the test failed beacue the function returned none insted of the intened ("OK", 17, "")
+   the other six lab tests passed
+   After the fix i ran the same commanded stated above and all 7 tested passed
+   the saved output was:
+   evidence/local-after.txt
+
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+   I also used Github action workflow for the addition test did not recive expected results
+   CI run URL:
+   https://github.com/qpexy/calculator/actions/runs/48437895813/job/148781462289
+   after the fix i used Github workflow actions again to check if the implemetation worked correctly, the pass confurmnedt it was a success
+   CI run URL:
+   https://github.com/qpexy/calculator/actions/runs/48613207672/job/149390898247
+
 - CI diagnosis: [event, runner, job, failed step and useful log message]
+
+
+
+
+
+
 - Cause and implementation fix: [explain what changed and why]
+   the original process_calculation function contained a raise NotImplemetedError placeholder this means that the calcuation functionallity has not been set up yet
+   when the addition test called the function, it could not recive the expected results. This was a valid initial failure due to the test being designed to identify missing requirements
+   i fix this problem by
+   1. removing whitespace from the operation and number inputs using .strip()
+   2. creating a dictonary containing the four operations
+   3. checked whether the reques operation was valid and if it was not returning "UNKNOWN_OPERATION"
+   4. converting the strings to floats
+   5. cheching for division by "0" and returning "DIVISION_BY_ZERO"
+   6. using the dictonary to inport the operations
+   7. returning a successful result in the format ("OK", result, "")
+
+
 
 ## 3. Repeatable checks and local hook
 
